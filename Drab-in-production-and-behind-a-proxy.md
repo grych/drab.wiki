@@ -22,7 +22,6 @@ location /drab {`
 
 
 **APACHE**
-
 1) Load the ws tunnel module adding this directive in `/etc/httpd/conf/httpd.conf`:
 
 `LoadModule proxy_wstunnel_module modules/mod_proxy_wstunnel.so`
