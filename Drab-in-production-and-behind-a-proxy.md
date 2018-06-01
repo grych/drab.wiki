@@ -1,4 +1,4 @@
-When using in production, an app is often behind an apache/nginx server for domain virtualization or balancing, so the external port (80) is different from the actual app port (i.e. 4000). The necessary mapping between the two ports is usually done by configuring a proxy.
+When using in production, an app is often behind an apache/nginx server for domain virtualization or balancing, so the external port (80) is different from the actual app port (i.e. 4000). The necessary mapping between the two ports is usually done by configuring a proxy, but a particularly care have to be taken to correctly handle `websocket` calls.
 
 Here there are some configuration examples for nginx and apache:
 
@@ -41,4 +41,3 @@ ProxyPassReverse / http://example.com:4000/
 
 4) restart apache:
 `# apachectl restart`
-
