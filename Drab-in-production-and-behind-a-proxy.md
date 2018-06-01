@@ -35,7 +35,7 @@ ProxyPass / http://example.com:4000/
 ProxyPassReverse / http://example.com:4000/
 ```
 
-3) being sure to write the directives in the correct order:
+3) being sure to write the directives _in the correct order_:
 
 > The configured ProxyPass and ProxyPassMatch rules are checked in the order of configuration. The first rule that matches wins. So usually you should sort conflicting ProxyPass rules starting with the longest URLs first.
 
