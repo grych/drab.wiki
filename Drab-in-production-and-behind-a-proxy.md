@@ -2,7 +2,7 @@ When using in production, an app is often behind an apache/nginx server for doma
 
 Here there are some configuration examples for nginx and apache:
 
-**NGINX**
+### NGINX
 
 ```
 location / {
@@ -19,9 +19,8 @@ location / {
 }
 ```
 
+### APACHE
 
-
-**APACHE**
 1) Load the ws tunnel module adding this directive in `/etc/httpd/conf/httpd.conf`:
 
 `LoadModule proxy_wstunnel_module modules/mod_proxy_wstunnel.so`
@@ -41,3 +40,10 @@ ProxyPassReverse / http://example.com:4000/
 
 4) restart apache:
 `# apachectl restart`
+
+## Phoenix config `prod.exs`
+Phoenix checks the origin of request when the origin header is present. It is compared against the `host` value in `YourApp.Endpoint.config(:url)[:host]`, so please ensure that the correct host is set in `prod.exs`:
+
+```elixir
+config :your_app, url: [host: "myhost.com", port: 443]
+```
